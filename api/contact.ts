@@ -1,15 +1,21 @@
+import nodemailer from 'nodemailer';
+
 /**
  * POST /api/contact
- * Recebe o formulário do site e envia para contato@ipsvm.studio via Resend.
+ * Recebe o formulário do site e envia para contato@ipsvm.studio via SMTP (Nodemailer).
+ * Hoje: SMTP do Google Workspace. Qualquer servidor SMTP serve — só muda o env.
  *
  * Aceita:
  *  - application/json            → responde JSON (fluxo com JS)
  *  - application/x-www-form-urlencoded → redireciona para /?contato=ok|erro#contato (fluxo sem JS)
  *
  * Env:
- *  - RESEND_API_KEY   (obrigatória)
+ *  - SMTP_USER        (obrigatória) conta que autentica no SMTP
+ *  - SMTP_PASS        (obrigatória) senha de app da conta
+ *  - SMTP_HOST        (padrão: smtp.gmail.com)
+ *  - SMTP_PORT        (padrão: 465 — TLS implícito; 587 usa STARTTLS)
  *  - CONTACT_TO       (padrão: contato@ipsvm.studio)
- *  - CONTACT_FROM     (padrão: "IPSVM Studio <site@ipsvm.studio>" — domínio precisa estar verificado no Resend)
+ *  - CONTACT_FROM     (padrão: "IPSVM Studio <contato@ipsvm.studio>" — precisa ser um "Enviar como" da conta SMTP)
  *  - ALLOWED_ORIGINS  (opcional, separado por vírgula; padrão: ipsvm.studio, www.ipsvm.studio e o deploy atual)
  */
 
@@ -44,32 +50,42 @@ export async function POST(request: Request): Promise<Response> {
   const error = validate(input);
   if (error) return reply(wantsJson, 422, { error });
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('[contact] RESEND_API_KEY ausente');
+  const { SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_USER || !SMTP_PASS) {
+    console.error('[contact] SMTP_USER/SMTP_PASS ausentes');
     return reply(wantsJson, 500, { error: 'Envio indisponível no momento' });
   }
 
+  const port = Number(process.env.SMTP_PORT ?? 465);
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST ?? 'smtp.gmail.com',
+    port,
+    secure: port === 465,
+    requireTLS: port !== 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+
   const to = process.env.CONTACT_TO ?? 'contato@ipsvm.studio';
-  const from = process.env.CONTACT_FROM ?? 'IPSVM Studio <site@ipsvm.studio>';
+  const from = process.env.CONTACT_FROM ?? 'IPSVM Studio <contato@ipsvm.studio>';
   const subject = `[ipsvm.studio] Contato de ${input.name}${input.company ? ` · ${input.company}` : ''}`;
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  try {
+    await transport.sendMail({
       from,
-      to: [to],
-      reply_to: input.email,
+      to,
+      replyTo: { name: input.name, address: input.email },
       subject: subject.slice(0, 200),
       text: renderText(input),
       html: renderHtml(input),
-    }),
-  });
-
-  if (!res.ok) {
-    console.error('[contact] Resend falhou', res.status, await res.text().catch(() => ''));
+    });
+  } catch (err) {
+    console.error('[contact] SMTP falhou', err instanceof Error ? err.message : err);
     return reply(wantsJson, 502, { error: 'Não foi possível enviar agora' });
+  } finally {
+    transport.close();
   }
 
   return reply(wantsJson, 200, { ok: true });
