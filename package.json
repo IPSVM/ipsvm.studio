@@ -1,0 +1,15 @@
+{
+  "name": "ipsvm.studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional da IPSVM Studio — ipsvm.studio",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

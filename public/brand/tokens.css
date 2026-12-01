@@ -1,0 +1,111 @@
+/**
+ * IPSVM Studio — Design Tokens
+ * Source of truth for all color, typography and spacing values.
+ * Generated from brand-guidelines v1.1
+ */
+
+:root {
+
+  /* ─── COLOR: Primary ─────────────────────────────── */
+  --color-void:          #0A0A0F;
+  --color-deep:          #12121A;
+  --color-surface:       #1A1A26;
+
+  /* ─── COLOR: Gold (Accent) ───────────────────────── */
+  --color-gold:          #D4B476;
+  --color-gold-bright:   #F0CE8A;
+  --color-gold-dim:      #8A7040;
+
+  /* ─── COLOR: Parchment (Surface) ─────────────────── */
+  --color-parchment:     #F5F0E8;
+  --color-parchment-2:   #EDE5D4;
+
+  /* ─── COLOR: Ink ─────────────────────────────────── */
+  --color-ink:           #1A1508;
+  --color-ink-soft:      #2E2810;
+  --color-muted:         #6B6580;
+  --color-muted-light:   #8A7A5A;
+
+  /* ─── COLOR: Borders ─────────────────────────────── */
+  --color-border:        rgba(212, 180, 118, 0.15);
+  --color-border-strong: rgba(212, 180, 118, 0.35);
+
+  /* ─── COLOR: Functional (product UI only) ────────── */
+  --color-success:       #1F8A5B;
+  --color-success-bg:    rgba(31, 138, 91, 0.14);
+  --color-warning:       #C8983A;
+  --color-warning-bg:    rgba(181, 132, 27, 0.12);
+  --color-error:         #E07060;
+  --color-error-bg:      rgba(183, 58, 42, 0.12);
+
+  /* ─── TYPOGRAPHY: Font families ──────────────────── */
+  --font-display:  'Cinzel', 'Times New Roman', serif;
+  --font-body:     'DM Sans', system-ui, sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+
+  /* ─── TYPOGRAPHY: Google Fonts import reference ───── */
+  /* @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&display=swap'); */
+
+  /* ─── TYPOGRAPHY: Sizes ──────────────────────────── */
+  --text-display:  clamp(80px, 10vw, 116px);
+  --text-h1:       clamp(42px, 5.5vw, 56px);
+  --text-h2:       clamp(28px, 4vw, 40px);
+  --text-h3:       22px;
+  --text-body-lg:  17px;
+  --text-body-md:  15px;
+  --text-body-sm:  13px;
+  --text-tag:      10px;
+
+  /* ─── TYPOGRAPHY: Weights ────────────────────────── */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-black:    900;
+
+  /* ─── TYPOGRAPHY: Letter spacing ─────────────────── */
+  --tracking-display:  0.06em;
+  --tracking-heading:  0.04em;
+  --tracking-body:     0;
+  --tracking-tag:      0.16em;
+
+  /* ─── TYPOGRAPHY: Line heights ───────────────────── */
+  --leading-display:  0.88;
+  --leading-heading:  1.05;
+  --leading-body:     1.65;
+  --leading-tight:    1.5;
+
+  /* ─── SPACING ─────────────────────────────────────── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-28:  112px;
+  --space-32:  128px;
+
+  /* ─── BORDER RADIUS ───────────────────────────────── */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-full: 9999px;
+
+  /* ─── SHADOWS ─────────────────────────────────────── */
+  --shadow-sm:  0 1px 3px rgba(10, 10, 15, 0.3);
+  --shadow-md:  0 4px 12px rgba(10, 10, 15, 0.4);
+  --shadow-lg:  0 8px 32px rgba(10, 10, 15, 0.5);
+
+  /* ─── BREAKPOINTS (reference only) ───────────────── */
+  /* --bp-sm:  640px  */
+  /* --bp-md:  768px  */
+  /* --bp-lg:  1024px */
+  /* --bp-xl:  1280px */
+}

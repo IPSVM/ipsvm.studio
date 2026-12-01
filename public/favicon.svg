@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- favicon.svg: 32x32 — "V" lettermark in Cinzel on void background -->
+  <rect width="32" height="32" rx="6" fill="#12121A"/>
+  <text x="4" y="26" font-family="'Cinzel', 'Times New Roman', serif" font-weight="900" font-size="26" letter-spacing="0" fill="#D4B476">V</text>
+</svg>
